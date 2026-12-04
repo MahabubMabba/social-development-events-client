@@ -1,25 +1,23 @@
 
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-
-  const router = useRouter();
-
   const { data: session, isPending } = useSession();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Upcoming Events", href: "/upcoming-events" },
-  ];
-
-  const profileLinks = [
     { name: "Create Event", href: "/create-event" },
     { name: "Manage Events", href: "/manage-events" },
     { name: "Joined Events", href: "/joined-events" },
@@ -28,10 +26,8 @@ export default function Navbar() {
   const handleLogout = async () => {
     try {
       await signOut();
-
-      setIsOpen(false);
       setProfileOpen(false);
-
+      setMenuOpen(false);
       router.push("/login");
       router.refresh();
     } catch (error) {
@@ -39,78 +35,110 @@ export default function Navbar() {
     }
   };
 
+  const user = session?.user;
+
+  const profileImage =
+    user?.image ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(
+      user?.name || "User"
+    )}&background=15803d&color=fff`;
+
   return (
-    <nav className="w-full border-b bg-white">
+    <nav className="sticky top-0 z-50 border-b bg-white shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* Logo */}
-        <Link href="/" className="text-xl font-bold text-green-700">
-          Social<span className="text-gray-900">Connect.</span>
+        <Link
+          href="/"
+          className="text-2xl font-bold text-green-700"
+        >
+          SocialConnect
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
             <Link
-              key={link.name}
+              key={link.href}
               href={link.href}
-              className="text-sm font-medium text-gray-600 transition hover:text-green-700"
+              className={`text-sm font-semibold transition ${
+                pathname === link.href
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+              }`}
             >
               {link.name}
             </Link>
           ))}
         </div>
 
-        {/* Auth Buttons */}
-        <div className="hidden items-center gap-3 md:flex">
+        {/* Desktop Authentication */}
+        <div className="hidden items-center gap-4 lg:flex">
           {isPending ? (
-            <span className="text-sm text-gray-500">Loading...</span>
-          ) : session ? (
+            <span className="text-sm text-gray-500">
+              Loading...
+            </span>
+          ) : user ? (
             <div className="relative">
-              {/* Profile Picture */}
               <button
                 onClick={() => setProfileOpen(!profileOpen)}
-                className="group relative flex items-center"
-                aria-label="Open profile menu"
+                className="flex items-center gap-2"
+                title={user.name}
               >
-                <img
-                  src={session.user.image || "https://ui-avatars.com/api/?name=User&background=15803d&color=fff"}
+                <Image
+                  src={profileImage}
                   alt="Profile"
-                  className="h-10 w-10 rounded-full border-2 border-green-700 object-cover"
+                  width={40}
+                  height={40}
+                  unoptimized
+                  className="h-10 w-10 rounded-full border-2 border-green-600 object-cover"
                 />
 
-                {/* Hover Name */}
-                <span className="absolute right-0 top-12 z-50 hidden whitespace-nowrap rounded-md bg-gray-900 px-3 py-2 text-xs text-white group-hover:block">
-                  {session.user.name}
+                <span className="font-semibold text-gray-700">
+                  {user.name}
                 </span>
               </button>
 
               {/* Profile Dropdown */}
               {profileOpen && (
-                <div className="absolute right-0 top-14 z-50 w-48 rounded-lg border bg-white py-2 shadow-lg">
-                  <div className="border-b px-4 py-2">
-                    <p className="text-sm font-semibold text-gray-800">
-                      {session.user.name}
+                <div className="absolute right-0 mt-3 w-56 rounded-xl border bg-white py-2 shadow-lg">
+                  <div className="border-b px-4 py-3">
+                    <p className="font-semibold text-gray-800">
+                      {user.name}
                     </p>
+
                     <p className="truncate text-xs text-gray-500">
-                      {session.user.email}
+                      {user.email}
                     </p>
                   </div>
 
-                  {profileLinks.map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setProfileOpen(false)}
-                      className="block px-4 py-2 text-sm text-gray-700 transition hover:bg-green-50 hover:text-green-700"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
+                  <Link
+                    href="/create-event"
+                    onClick={() => setProfileOpen(false)}
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50"
+                  >
+                    Create Event
+                  </Link>
+
+                  <Link
+                    href="/manage-events"
+                    onClick={() => setProfileOpen(false)}
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50"
+                  >
+                    Manage Events
+                  </Link>
+
+                  <Link
+                    href="/joined-events"
+                    onClick={() => setProfileOpen(false)}
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50"
+                  >
+                    Joined Events
+                  </Link>
 
                   <button
                     onClick={handleLogout}
-                    className="w-full border-t px-4 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                    className="w-full px-4 py-3 text-left text-sm font-semibold text-red-600 hover:bg-red-50"
                   >
                     Logout
                   </button>
@@ -121,14 +149,14 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-100"
+                className="font-semibold text-gray-700 transition hover:text-green-700"
               >
                 Login
               </Link>
 
               <Link
                 href="/register"
-                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+                className="rounded-lg bg-green-700 px-5 py-2.5 font-semibold text-white transition hover:bg-green-800"
               >
                 Register
               </Link>
@@ -138,87 +166,89 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="text-2xl md:hidden"
-          aria-label="Toggle navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="text-2xl text-gray-700 lg:hidden"
+          aria-label="Toggle menu"
         >
-          {isOpen ? "✕" : "☰"}
+          {menuOpen ? "✕" : "☰"}
         </button>
       </div>
 
       {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="flex flex-col gap-4 border-t px-6 py-5 md:hidden">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="text-sm font-medium text-gray-700"
-            >
-              {link.name}
-            </Link>
-          ))}
+      {menuOpen && (
+        <div className="border-t bg-white px-6 py-5 lg:hidden">
+          <div className="flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={`font-semibold transition ${
+                  pathname === link.href
+                    ? "text-green-700"
+                    : "text-gray-600 hover:text-green-700"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
 
-          {isPending ? (
-            <span className="text-sm text-gray-500">Loading...</span>
-          ) : session ? (
-            <>
-              {/* Mobile Profile */}
-              <div className="flex items-center gap-3 border-t pt-4">
-                <img
-                  src={session.user.image || "https://ui-avatars.com/api/?name=User&background=15803d&color=fff"}
-                  alt="Profile"
-                  className="h-10 w-10 rounded-full border-2 border-green-700 object-cover"
-                />
+            <div className="my-1 border-t" />
 
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">
-                    {session.user.name}
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    {session.user.email}
-                  </p>
+            {isPending ? (
+              <p className="text-sm text-gray-500">
+                Loading...
+              </p>
+            ) : user ? (
+              <>
+                <div className="flex items-center gap-3">
+                  <Image
+                    src={profileImage}
+                    alt="Profile"
+                    width={40}
+                    height={40}
+                    unoptimized
+                    className="h-10 w-10 rounded-full border-2 border-green-600 object-cover"
+                  />
+
+                  <div>
+                    <p className="font-semibold text-gray-800">
+                      {user.name}
+                    </p>
+
+                    <p className="text-xs text-gray-500">
+                      {user.email}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              {profileLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-sm font-medium text-gray-700 hover:text-green-700"
+                <button
+                  onClick={handleLogout}
+                  className="rounded-lg bg-red-50 px-4 py-2 text-left font-semibold text-red-600"
                 >
-                  {link.name}
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-semibold text-gray-700"
+                >
+                  Login
                 </Link>
-              ))}
 
-              <button
-                onClick={handleLogout}
-                className="rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-medium text-white"
-              >
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="text-sm font-medium"
-              >
-                Login
-              </Link>
-
-              <Link
-                href="/register"
-                onClick={() => setIsOpen(false)}
-                className="rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-medium text-white"
-              >
-                Register
-              </Link>
-            </>
-          )}
+                <Link
+                  href="/register"
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg bg-green-700 px-5 py-2.5 text-center font-semibold text-white"
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       )}
     </nav>

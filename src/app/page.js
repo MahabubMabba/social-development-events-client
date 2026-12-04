@@ -214,6 +214,112 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Gallery Section */}
+      <section className="mx-auto max-w-7xl px-6 py-20">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="mb-3 font-semibold text-green-700">
+            OUR GALLERY
+          </p>
+
+          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+            Moments That Matter
+          </h2>
+
+          <p className="mt-4 leading-7 text-gray-600">
+            A glimpse of people coming together to make a positive
+            difference in their communities.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="group overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800"
+              alt="Community volunteers"
+              className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div className="group overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800"
+              alt="Environmental activity"
+              className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div className="group overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800"
+              alt="Volunteers helping people"
+              className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div className="group overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800"
+              alt="Community donation"
+              className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div className="group overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800"
+              alt="Community gathering"
+              className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div className="group overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800"
+              alt="Social development activity"
+              className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="bg-green-50 px-6 py-20">
+        <div className="mx-auto max-w-5xl rounded-3xl bg-green-700 px-6 py-14 text-center shadow-xl md:px-16">
+          <p className="mb-3 font-semibold text-green-200">
+            STAY CONNECTED
+          </p>
+
+          <h2 className="text-3xl font-bold text-white md:text-4xl">
+            Be Part of the Change
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-green-100">
+            Stay updated with upcoming community events, volunteer
+            opportunities, and inspiring stories. Together, we can
+            create a better future.
+          </p>
+
+          <div className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              className="min-w-0 flex-1 rounded-lg border border-white/30 bg-white px-5 py-3 text-gray-900 outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-green-300"
+            />
+
+            <button
+              type="button"
+              className="rounded-lg bg-white px-7 py-3 font-semibold text-green-700 transition hover:bg-green-100"
+            >
+              Subscribe
+            </button>
+          </div>
+
+          <p className="mt-4 text-sm text-green-200">
+            Join our community and never miss an opportunity to make a difference.
+          </p>
+        </div>
+      </section>
+
       {/* Footer */}
       <Footer />
     </main>
