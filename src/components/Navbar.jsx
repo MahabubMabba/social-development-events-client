@@ -24,13 +24,35 @@ export default function Navbar() {
     { name: "Joined Events", href: "/joined-events" },
   ];
 
+  // Logout
   const handleLogout = async () => {
     try {
+      // Clear JWT Cookie
+      try {
+        const jwtResponse = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/jwt/logout`,
+          {
+            method: "POST",
+            credentials: "include",
+          }
+        );
+
+        if (!jwtResponse.ok) {
+          console.log("JWT Logout failed:", jwtResponse.status);
+        }
+      } catch (error) {
+        console.log("JWT Logout Error:", error);
+      }
+
+      // Better Auth Logout
       await signOut();
+
       setProfileOpen(false);
       setMenuOpen(false);
+
       router.push("/login");
       router.refresh();
+
     } catch (error) {
       console.log("Logout failed:", error);
     }

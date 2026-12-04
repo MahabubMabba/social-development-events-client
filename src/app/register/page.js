@@ -85,6 +85,7 @@ export default function Register() {
     try {
       setLoading(true);
 
+      // Better Auth Registration
       const result = await signUp.email({
         name: formData.name.trim(),
         email: formData.email.trim(),
@@ -97,12 +98,44 @@ export default function Register() {
         return;
       }
 
+      // Generate JWT Token
+      const jwtResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/jwt/create`,
+        {
+          method: "POST",
+          credentials: "include",
+        }
+      );
+
+      // Read JWT Response
+      const jwtText = await jwtResponse.text();
+
+      let jwtData;
+
+      try {
+        jwtData = JSON.parse(jwtText);
+      } catch (error) {
+        jwtData = {
+          message: jwtText || "Invalid response from server.",
+        };
+      }
+
+      // Console Error Details
+      console.log("JWT Status:", jwtResponse.status);
+      console.log("JWT Response:", jwtData);
+
+      if (!jwtResponse.ok) {
+        toast.error(jwtData.message || "JWT generation failed.");
+        return;
+      }
+
       toast.success("Registration Successful!");
 
       router.push("/");
       router.refresh();
 
     } catch (error) {
+      console.log(error);
       toast.error(error.message || "Something went wrong.");
     } finally {
       setLoading(false);

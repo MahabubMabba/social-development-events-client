@@ -2,7 +2,8 @@
 import { NextResponse } from "next/server";
 
 export function proxy(request) {
-  const token = request.cookies.get("token")?.value;
+  // Backend JWT cookie is not readable on the frontend domain.
+  // Protected API routes must verify JWT on the backend.
 
   const protectedRoutes = [
     "/create-event",
@@ -14,10 +15,8 @@ export function proxy(request) {
     request.nextUrl.pathname.startsWith(route)
   );
 
-  if (isProtectedRoute && !token) {
-    return NextResponse.redirect(
-      new URL("/login", request.url)
-    );
+  if (isProtectedRoute) {
+    return NextResponse.next();
   }
 
   return NextResponse.next();
