@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { toast } from "react-toastify";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,7 +15,6 @@ export default function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -24,7 +24,6 @@ export default function Login() {
 
     try {
       setLoading(true);
-      setError("");
 
       const result = await signIn.email({
         email,
@@ -32,15 +31,17 @@ export default function Login() {
       });
 
       if (result.error) {
-        setError(result.error.message || "Login failed.");
+        toast.error(result.error.message || "Login failed.");
         return;
       }
+
+      toast.success("Login Successful!");
 
       router.push("/");
       router.refresh();
 
     } catch (error) {
-      setError("Login failed. Please try again.");
+      toast.error("Login failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -50,7 +51,6 @@ export default function Login() {
   const handleGoogleLogin = async () => {
     try {
       setGoogleLoading(true);
-      setError("");
 
       await signIn.social({
         provider: "google",
@@ -58,7 +58,7 @@ export default function Login() {
       });
 
     } catch (error) {
-      setError(error.message || "Google Login failed.");
+      toast.error(error.message || "Google Login failed.");
       setGoogleLoading(false);
     }
   };
@@ -78,13 +78,6 @@ export default function Login() {
           <p className="mt-2 text-center text-gray-600">
             Login to continue your journey.
           </p>
-
-          {/* Error Message */}
-          {error && (
-            <div className="mt-6 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700">
-              {error}
-            </div>
-          )}
 
           {/* Email and Password Form */}
           <form onSubmit={handleLogin} className="mt-8 space-y-5">

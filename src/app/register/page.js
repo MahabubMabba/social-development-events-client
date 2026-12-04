@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { toast } from "react-toastify";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,7 +20,6 @@ export default function Register() {
     password: "",
   });
 
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -32,20 +32,18 @@ export default function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    setError("");
-
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      toast.error("Password must be at least 6 characters.");
       return;
     }
 
     if (!/[A-Z]/.test(formData.password)) {
-      setError("Password must contain an uppercase letter.");
+      toast.error("Password must contain an uppercase letter.");
       return;
     }
 
     if (!/[a-z]/.test(formData.password)) {
-      setError("Password must contain a lowercase letter.");
+      toast.error("Password must contain a lowercase letter.");
       return;
     }
 
@@ -60,15 +58,17 @@ export default function Register() {
       });
 
       if (result.error) {
-        setError(result.error.message || "Registration failed.");
+        toast.error(result.error.message || "Registration failed.");
         return;
       }
+
+      toast.success("Registration Successful!");
 
       router.push("/");
       router.refresh();
 
     } catch (error) {
-      setError(error.message || "Something went wrong.");
+      toast.error(error.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -89,12 +89,6 @@ export default function Register() {
           <p className="mt-2 text-center text-gray-600">
             Join our community and make a difference.
           </p>
-
-          {error && (
-            <div className="mt-6 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700">
-              {error}
-            </div>
-          )}
 
           <form onSubmit={handleRegister} className="mt-8 space-y-5">
 
