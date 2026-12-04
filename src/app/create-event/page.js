@@ -132,14 +132,14 @@ export default function CreateEvent() {
 
   if (isPending) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-600">Loading...</p>
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
+        <p className="text-gray-600 dark:text-gray-300">Loading...</p>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <Navbar />
 
       {/* Create Event Section */}
@@ -147,26 +147,26 @@ export default function CreateEvent() {
         <div className="mx-auto max-w-3xl">
 
           <div className="mb-10 text-center">
-            <p className="font-semibold text-green-700">
+            <p className="font-semibold text-green-700 dark:text-green-400">
               MAKE AN IMPACT
             </p>
 
-            <h1 className="mt-3 text-3xl font-bold text-gray-900 md:text-4xl">
+            <h1 className="mt-3 text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
               Create an Event
             </h1>
 
-            <p className="mt-4 text-gray-600">
+            <p className="mt-4 text-gray-600 dark:text-gray-400">
               Organize a meaningful event and bring your community together.
             </p>
           </div>
 
-          <div className="rounded-2xl border bg-white p-6 shadow-sm md:p-10">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-10">
 
             <form onSubmit={handleSubmit} className="space-y-6">
 
               {/* Event Title */}
               <div>
-                <label className="mb-2 block font-semibold text-gray-700">
+                <label className="mb-2 block font-semibold text-gray-700 dark:text-gray-200">
                   Event Title
                 </label>
 
@@ -177,13 +177,13 @@ export default function CreateEvent() {
                   onChange={handleChange}
                   placeholder="Enter event title"
                   required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
                 />
               </div>
 
               {/* Event Type */}
               <div>
-                <label className="mb-2 block font-semibold text-gray-700">
+                <label className="mb-2 block font-semibold text-gray-700 dark:text-gray-200">
                   Event Type
                 </label>
 
@@ -192,7 +192,7 @@ export default function CreateEvent() {
                   value={formData.eventType}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-green-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
                 >
                   <option value="">Select Event Type</option>
                   <option value="Environment">Environment</option>
@@ -205,7 +205,7 @@ export default function CreateEvent() {
 
               {/* Thumbnail URL */}
               <div>
-                <label className="mb-2 block font-semibold text-gray-700">
+                <label className="mb-2 block font-semibold text-gray-700 dark:text-gray-200">
                   Thumbnail Image URL
                 </label>
 
@@ -216,13 +216,13 @@ export default function CreateEvent() {
                   onChange={handleChange}
                   placeholder="https://example.com/image.jpg"
                   required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
                 />
               </div>
 
               {/* Event Date */}
               <div>
-                <label className="mb-2 block font-semibold text-gray-700">
+                <label className="mb-2 block font-semibold text-gray-700 dark:text-gray-200">
                   Event Date
                 </label>
 
@@ -235,13 +235,13 @@ export default function CreateEvent() {
                     .toISOString()
                     .split("T")[0]}
                   required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
                 />
               </div>
 
               {/* Location */}
               <div>
-                <label className="mb-2 block font-semibold text-gray-700">
+                <label className="mb-2 block font-semibold text-gray-700 dark:text-gray-200">
                   Event Location
                 </label>
 
@@ -252,13 +252,13 @@ export default function CreateEvent() {
                   onChange={handleChange}
                   placeholder="Enter event location"
                   required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="mb-2 block font-semibold text-gray-700">
+                <label className="mb-2 block font-semibold text-gray-700 dark:text-gray-200">
                   Event Description
                 </label>
 
@@ -269,7 +269,7 @@ export default function CreateEvent() {
                   placeholder="Describe your event..."
                   rows="5"
                   required
-                  className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-700"
+                  className="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
                 />
               </div>
 
@@ -277,7 +277,9 @@ export default function CreateEvent() {
               {message && (
                 <p
                   className={`text-sm font-medium ${
-                    isError ? "text-red-600" : "text-green-700"
+                    isError
+                      ? "text-red-600 dark:text-red-400"
+                      : "text-green-700 dark:text-green-400"
                   }`}
                 >
                   {message}

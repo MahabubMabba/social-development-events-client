@@ -86,15 +86,15 @@ export default function Login() {
     <>
       <Navbar />
 
-      <main className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-6 py-12">
+      <main className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-6 py-12 dark:bg-gray-950">
 
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-900">
 
-          <h1 className="text-center text-3xl font-bold text-gray-900">
+          <h1 className="text-center text-3xl font-bold text-gray-900 dark:text-white">
             Welcome Back
           </h1>
 
-          <p className="mt-2 text-center text-gray-600">
+          <p className="mt-2 text-center text-gray-600 dark:text-gray-400">
             Login to continue your journey.
           </p>
 
@@ -105,7 +105,7 @@ export default function Login() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block font-medium text-gray-700"
+                className="mb-2 block font-medium text-gray-700 dark:text-gray-300"
               >
                 Email Address
               </label>
@@ -117,7 +117,7 @@ export default function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
               />
             </div>
 
@@ -125,7 +125,7 @@ export default function Login() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block font-medium text-gray-700"
+                className="mb-2 block font-medium text-gray-700 dark:text-gray-300"
               >
                 Password
               </label>
@@ -137,7 +137,7 @@ export default function Login() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
               />
             </div>
 
@@ -154,9 +154,9 @@ export default function Login() {
 
           {/* Divider */}
           <div className="my-6 flex items-center gap-4">
-            <div className="h-px flex-1 bg-gray-300"></div>
-            <span className="text-sm text-gray-500">OR</span>
-            <div className="h-px flex-1 bg-gray-300"></div>
+            <div className="h-px flex-1 bg-gray-300 dark:bg-gray-700"></div>
+            <span className="text-sm text-gray-500 dark:text-gray-400">OR</span>
+            <div className="h-px flex-1 bg-gray-300 dark:bg-gray-700"></div>
           </div>
 
           {/* Google Login Button */}
@@ -164,7 +164,7 @@ export default function Login() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading || googleLoading}
-            className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
           >
             {googleLoading ? (
               "Connecting to Google..."
@@ -199,11 +199,11 @@ export default function Login() {
           </button>
 
           {/* Register Link */}
-          <p className="mt-8 text-center text-gray-600">
+          <p className="mt-8 text-center text-gray-600 dark:text-gray-400">
             Don't have an account?{" "}
             <Link
               href="/register"
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
             >
               Register
             </Link>

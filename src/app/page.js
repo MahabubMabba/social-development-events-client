@@ -24,25 +24,25 @@ export default async function Home() {
   }
 
   return (
-    <main>
+    <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-green-50">
+      <section className="relative overflow-hidden bg-green-50 dark:bg-gray-900">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
           <div>
-            <span className="mb-5 inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
+            <span className="mb-5 inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700 dark:bg-green-900/50 dark:text-green-300">
               Together We Can Make a Difference
             </span>
 
-            <h1 className="text-4xl font-bold leading-tight text-gray-900 md:text-6xl">
+            <h1 className="text-4xl font-bold leading-tight text-gray-900 dark:text-white md:text-6xl">
               Make Your Community
-              <span className="text-green-700">
+              <span className="text-green-700 dark:text-green-400">
                 {" "}Better Together.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-base leading-7 text-gray-600 md:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-7 text-gray-600 dark:text-gray-300 md:text-lg">
               Discover meaningful community events, connect with people,
               and take part in activities that create positive change.
             </p>
@@ -57,7 +57,7 @@ export default async function Home() {
 
               <Link
                 href="/create-event"
-                className="rounded-lg border border-green-700 px-6 py-3 font-semibold text-green-700 transition hover:bg-green-100"
+                className="rounded-lg border border-green-700 px-6 py-3 font-semibold text-green-700 transition hover:bg-green-100 dark:border-green-400 dark:text-green-400 dark:hover:bg-gray-800"
               >
                 Create an Event
               </Link>
@@ -78,22 +78,22 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 font-semibold text-green-700">
+            <p className="mb-2 font-semibold text-green-700 dark:text-green-400">
               MAKE AN IMPACT
             </p>
 
-            <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
               Upcoming Events
             </h2>
 
-            <p className="mt-3 text-gray-600">
+            <p className="mt-3 text-gray-600 dark:text-gray-300">
               Discover events and become a part of positive change.
             </p>
           </div>
 
           <Link
             href="/upcoming-events"
-            className="font-semibold text-green-700 transition hover:text-green-900"
+            className="font-semibold text-green-700 transition hover:text-green-900 dark:text-green-400 dark:hover:text-green-300"
           >
             See All Events →
           </Link>
@@ -105,7 +105,7 @@ export default async function Home() {
             {events.map((event) => (
               <div
                 key={event._id}
-                className="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
               >
                 <img
                   src={event.thumbnailUrl}
@@ -114,15 +114,15 @@ export default async function Home() {
                 />
 
                 <div className="p-5">
-                  <span className="inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                  <span className="inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700 dark:bg-green-900/50 dark:text-green-300">
                     {event.eventType}
                   </span>
 
-                  <h3 className="mt-4 text-xl font-bold text-gray-900">
+                  <h3 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
                     {event.title}
                   </h3>
 
-                  <div className="mt-4 space-y-2 text-sm text-gray-600">
+                  <div className="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
                     <p>📅 {event.eventDate}</p>
                     <p>📍 {event.location}</p>
                   </div>
@@ -138,12 +138,12 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed py-12 text-center">
-            <h3 className="text-xl font-semibold text-gray-800">
+          <div className="rounded-2xl border border-dashed border-gray-300 py-12 text-center dark:border-gray-700">
+            <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
               No Upcoming Events
             </h3>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
               There are no upcoming events at the moment.
             </p>
           </div>
@@ -151,62 +151,62 @@ export default async function Home() {
       </section>
 
       {/* Our Impact Section */}
-      <section className="bg-green-50 py-20">
+      <section className="bg-green-50 py-20 dark:bg-gray-900">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <p className="mb-3 font-semibold text-green-700">
+            <p className="mb-3 font-semibold text-green-700 dark:text-green-400">
               OUR IMPACT
             </p>
 
-            <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
               Small Actions, Big Changes
             </h2>
 
-            <p className="mt-4 leading-7 text-gray-600">
+            <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">
               Every small contribution can create a meaningful
               difference in our communities.
             </p>
           </div>
 
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">
+            <div className="rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:bg-gray-800">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl dark:bg-green-900/50">
                 🌱
               </div>
 
-              <h3 className="text-xl font-bold text-gray-900">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                 A Greener Future
               </h3>
 
-              <p className="mt-3 leading-7 text-gray-600">
+              <p className="mt-3 leading-7 text-gray-600 dark:text-gray-300">
                 Participate in plantation and environmental activities to make our planet greener.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">
+            <div className="rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:bg-gray-800">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl dark:bg-green-900/50">
                 🤝
               </div>
 
-              <h3 className="text-xl font-bold text-gray-900">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                 Stronger Communities
               </h3>
 
-              <p className="mt-3 leading-7 text-gray-600">
+              <p className="mt-3 leading-7 text-gray-600 dark:text-gray-300">
                 Connect with volunteers and work together to build stronger communities.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">
+            <div className="rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:bg-gray-800">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl dark:bg-green-900/50">
                 ❤️
               </div>
 
-              <h3 className="text-xl font-bold text-gray-900">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                 Helping Others
               </h3>
 
-              <p className="mt-3 leading-7 text-gray-600">
+              <p className="mt-3 leading-7 text-gray-600 dark:text-gray-300">
                 Support people in need through donations and meaningful community initiatives.
               </p>
             </div>
@@ -217,15 +217,15 @@ export default async function Home() {
       {/* Gallery Section */}
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-3 font-semibold text-green-700">
+          <p className="mb-3 font-semibold text-green-700 dark:text-green-400">
             OUR GALLERY
           </p>
 
-          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
             Moments That Matter
           </h2>
 
-          <p className="mt-4 leading-7 text-gray-600">
+          <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">
             A glimpse of people coming together to make a positive
             difference in their communities.
           </p>
@@ -283,7 +283,7 @@ export default async function Home() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="bg-green-50 px-6 py-20">
+      <section className="bg-green-50 px-6 py-20 dark:bg-gray-900">
         <div className="mx-auto max-w-5xl rounded-3xl bg-green-700 px-6 py-14 text-center shadow-xl md:px-16">
           <p className="mb-3 font-semibold text-green-200">
             STAY CONNECTED

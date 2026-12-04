@@ -24,13 +24,13 @@ export default async function EventDetails({ params }) {
 
   if (!event) {
     return (
-      <main className="flex min-h-screen items-center justify-center px-6">
+      <main className="flex min-h-screen items-center justify-center bg-gray-50 px-6 dark:bg-gray-950">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
             Event Not Found
           </h1>
 
-          <p className="mt-3 text-gray-600">
+          <p className="mt-3 text-gray-600 dark:text-gray-400">
             Sorry, this event could not be found.
           </p>
 
@@ -46,7 +46,7 @@ export default async function EventDetails({ params }) {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-50 dark:bg-gray-950">
 
       {/* Event Image */}
       <div className="mx-auto max-w-5xl px-6 pt-10">
@@ -59,27 +59,27 @@ export default async function EventDetails({ params }) {
 
       {/* Event Information */}
       <section className="mx-auto max-w-5xl px-6 py-10">
-        <div className="rounded-2xl bg-white p-8 shadow-sm">
+        <div className="rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-900">
 
-          <span className="inline-block rounded-full bg-green-100 px-4 py-1 text-sm font-medium text-green-700">
+          <span className="inline-block rounded-full bg-green-100 px-4 py-1 text-sm font-medium text-green-700 dark:bg-green-950 dark:text-green-400">
             {event.eventType}
           </span>
 
-          <h1 className="mt-5 text-3xl font-bold text-gray-900">
+          <h1 className="mt-5 text-3xl font-bold text-gray-900 dark:text-white">
             {event.title}
           </h1>
 
-          <div className="mt-5 space-y-3 text-gray-600">
+          <div className="mt-5 space-y-3 text-gray-600 dark:text-gray-400">
 
             <p>
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-gray-900 dark:text-white">
                 Event Date:
               </span>{" "}
               {event.eventDate}
             </p>
 
             <p>
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-gray-900 dark:text-white">
                 Location:
               </span>{" "}
               {event.location}
@@ -88,11 +88,11 @@ export default async function EventDetails({ params }) {
           </div>
 
           <div className="mt-8">
-            <h2 className="text-xl font-semibold text-gray-900">
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
               About This Event
             </h2>
 
-            <p className="mt-3 leading-7 text-gray-600">
+            <p className="mt-3 leading-7 text-gray-600 dark:text-gray-400">
               {event.description}
             </p>
           </div>
@@ -105,7 +105,7 @@ export default async function EventDetails({ params }) {
           {/* Back to Events */}
           <Link
             href="/upcoming-events"
-            className="mt-6 inline-block font-medium text-green-700 hover:underline"
+            className="mt-6 inline-block font-medium text-green-700 hover:underline dark:text-green-400"
           >
             ← Back to Events
           </Link>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   const { data: session, isPending } = useSession();
@@ -44,7 +45,7 @@ export default function Navbar() {
     )}&background=15803d&color=fff`;
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-white shadow-sm">
+    <nav className="sticky top-0 z-50 border-b bg-white shadow-sm dark:bg-gray-950 dark:border-gray-800">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* Logo */}
@@ -64,7 +65,7 @@ export default function Navbar() {
               className={`text-sm font-semibold transition ${
                 pathname === link.href
                   ? "text-green-700"
-                  : "text-gray-600 hover:text-green-700"
+                  : "text-gray-600 hover:text-green-700 dark:text-gray-300"
               }`}
             >
               {link.name}
@@ -74,6 +75,8 @@ export default function Navbar() {
 
         {/* Desktop Authentication */}
         <div className="hidden items-center gap-4 lg:flex">
+          <ThemeToggle />
+
           {isPending ? (
             <span className="text-sm text-gray-500">
               Loading...
@@ -94,16 +97,16 @@ export default function Navbar() {
                   className="h-10 w-10 rounded-full border-2 border-green-600 object-cover"
                 />
 
-                <span className="font-semibold text-gray-700">
+                <span className="font-semibold text-gray-700 dark:text-gray-200">
                   {user.name}
                 </span>
               </button>
 
               {/* Profile Dropdown */}
               {profileOpen && (
-                <div className="absolute right-0 mt-3 w-56 rounded-xl border bg-white py-2 shadow-lg">
-                  <div className="border-b px-4 py-3">
-                    <p className="font-semibold text-gray-800">
+                <div className="absolute right-0 mt-3 w-56 rounded-xl border bg-white py-2 shadow-lg dark:bg-gray-900 dark:border-gray-700">
+                  <div className="border-b px-4 py-3 dark:border-gray-700">
+                    <p className="font-semibold text-gray-800 dark:text-gray-100">
                       {user.name}
                     </p>
 
@@ -115,7 +118,7 @@ export default function Navbar() {
                   <Link
                     href="/create-event"
                     onClick={() => setProfileOpen(false)}
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50"
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50 dark:text-gray-200 dark:hover:bg-gray-800"
                   >
                     Create Event
                   </Link>
@@ -123,7 +126,7 @@ export default function Navbar() {
                   <Link
                     href="/manage-events"
                     onClick={() => setProfileOpen(false)}
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50"
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50 dark:text-gray-200 dark:hover:bg-gray-800"
                   >
                     Manage Events
                   </Link>
@@ -131,14 +134,14 @@ export default function Navbar() {
                   <Link
                     href="/joined-events"
                     onClick={() => setProfileOpen(false)}
-                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50"
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-green-50 dark:text-gray-200 dark:hover:bg-gray-800"
                   >
                     Joined Events
                   </Link>
 
                   <button
                     onClick={handleLogout}
-                    className="w-full px-4 py-3 text-left text-sm font-semibold text-red-600 hover:bg-red-50"
+                    className="w-full px-4 py-3 text-left text-sm font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-gray-800"
                   >
                     Logout
                   </button>
@@ -149,7 +152,7 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="font-semibold text-gray-700 transition hover:text-green-700"
+                className="font-semibold text-gray-700 transition hover:text-green-700 dark:text-gray-200"
               >
                 Login
               </Link>
@@ -165,18 +168,22 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="text-2xl text-gray-700 lg:hidden"
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <ThemeToggle />
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="text-2xl text-gray-700 dark:text-gray-200"
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="border-t bg-white px-6 py-5 lg:hidden">
+        <div className="border-t bg-white px-6 py-5 lg:hidden dark:bg-gray-950 dark:border-gray-800">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <Link
@@ -186,14 +193,14 @@ export default function Navbar() {
                 className={`font-semibold transition ${
                   pathname === link.href
                     ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
+                    : "text-gray-600 hover:text-green-700 dark:text-gray-300"
                 }`}
               >
                 {link.name}
               </Link>
             ))}
 
-            <div className="my-1 border-t" />
+            <div className="my-1 border-t dark:border-gray-700" />
 
             {isPending ? (
               <p className="text-sm text-gray-500">
@@ -212,7 +219,7 @@ export default function Navbar() {
                   />
 
                   <div>
-                    <p className="font-semibold text-gray-800">
+                    <p className="font-semibold text-gray-800 dark:text-gray-100">
                       {user.name}
                     </p>
 
@@ -234,7 +241,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="font-semibold text-gray-700"
+                  className="font-semibold text-gray-700 dark:text-gray-200"
                 >
                   Login
                 </Link>

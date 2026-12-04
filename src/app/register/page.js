@@ -113,15 +113,15 @@ export default function Register() {
     <>
       <Navbar />
 
-      <main className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-6 py-12">
+      <main className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-6 py-12 dark:bg-gray-950">
 
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-900">
 
-          <h1 className="text-center text-3xl font-bold text-gray-900">
+          <h1 className="text-center text-3xl font-bold text-gray-900 dark:text-white">
             Create Account
           </h1>
 
-          <p className="mt-2 text-center text-gray-600">
+          <p className="mt-2 text-center text-gray-600 dark:text-gray-400">
             Join our community and make a difference.
           </p>
 
@@ -131,7 +131,7 @@ export default function Register() {
             <div>
               <label
                 htmlFor="name"
-                className="mb-2 block font-medium text-gray-700"
+                className="mb-2 block font-medium text-gray-700 dark:text-gray-300"
               >
                 Full Name
               </label>
@@ -144,7 +144,7 @@ export default function Register() {
                 onChange={handleChange}
                 placeholder="Enter your name"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
               />
             </div>
 
@@ -152,7 +152,7 @@ export default function Register() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block font-medium text-gray-700"
+                className="mb-2 block font-medium text-gray-700 dark:text-gray-300"
               >
                 Email Address
               </label>
@@ -165,7 +165,7 @@ export default function Register() {
                 onChange={handleChange}
                 placeholder="Enter your email"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
               />
             </div>
 
@@ -173,7 +173,7 @@ export default function Register() {
             <div>
               <label
                 htmlFor="photoURL"
-                className="mb-2 block font-medium text-gray-700"
+                className="mb-2 block font-medium text-gray-700 dark:text-gray-300"
               >
                 Photo URL
               </label>
@@ -186,7 +186,7 @@ export default function Register() {
                 onChange={handleChange}
                 placeholder="Enter your photo URL"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
               />
             </div>
 
@@ -194,7 +194,7 @@ export default function Register() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block font-medium text-gray-700"
+                className="mb-2 block font-medium text-gray-700 dark:text-gray-300"
               >
                 Password
               </label>
@@ -207,7 +207,7 @@ export default function Register() {
                 onChange={handleChange}
                 placeholder="Enter your password"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
               />
             </div>
 
@@ -222,11 +222,11 @@ export default function Register() {
 
           </form>
 
-          <p className="mt-8 text-center text-gray-600">
+          <p className="mt-8 text-center text-gray-600 dark:text-gray-400">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-green-700 hover:underline"
+              className="font-semibold text-green-700 hover:underline dark:text-green-400"
             >
               Login
             </Link>
