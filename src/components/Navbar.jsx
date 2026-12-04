@@ -3,9 +3,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSession, signOut } from "@/lib/auth-client";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const router = useRouter();
+
+  const { data: session, isPending } = useSession();
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -14,6 +20,18 @@ export default function Navbar() {
     { name: "Joined Events", href: "/joined-events" },
     { name: "Manage Events", href: "/manage-events" },
   ];
+
+  const handleLogout = async () => {
+    try {
+      await signOut();
+
+      setIsOpen(false);
+      router.push("/login");
+      router.refresh();
+    } catch (error) {
+      console.log("Logout failed:", error);
+    }
+  };
 
   return (
     <nav className="w-full border-b bg-white">
@@ -39,19 +57,38 @@ export default function Navbar() {
 
         {/* Auth Buttons */}
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/login"
-            className="rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-100"
-          >
-            Login
-          </Link>
+          {isPending ? (
+            <span className="text-sm text-gray-500">Loading...</span>
+          ) : session ? (
+            <>
+              <span className="text-sm font-medium text-gray-700">
+                {session.user.name}
+              </span>
 
-          <Link
-            href="/register"
-            className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
-          >
-            Register
-          </Link>
+              <button
+                onClick={handleLogout}
+                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-100"
+              >
+                Login
+              </Link>
+
+              <Link
+                href="/register"
+                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -78,16 +115,40 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link href="/login" className="text-sm font-medium">
-            Login
-          </Link>
+          {isPending ? (
+            <span className="text-sm text-gray-500">Loading...</span>
+          ) : session ? (
+            <>
+              <span className="text-sm font-medium text-gray-700">
+                {session.user.name}
+              </span>
 
-          <Link
-            href="/register"
-            className="rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-medium text-white"
-          >
-            Register
-          </Link>
+              <button
+                onClick={handleLogout}
+                className="rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-medium text-white"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-medium"
+              >
+                Login
+              </Link>
+
+              <Link
+                href="/register"
+                onClick={() => setIsOpen(false)}
+                className="rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-medium text-white"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
       )}
     </nav>
