@@ -12,35 +12,63 @@ import { signUp } from "@/lib/auth-client";
 export default function Register() {
   const router = useRouter();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    photoURL: "",
+    password: "",
+  });
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   const handleRegister = async (e) => {
     e.preventDefault();
 
     setError("");
-    setLoading(true);
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+
+    if (!/[A-Z]/.test(formData.password)) {
+      setError("Password must contain an uppercase letter.");
+      return;
+    }
+
+    if (!/[a-z]/.test(formData.password)) {
+      setError("Password must contain a lowercase letter.");
+      return;
+    }
 
     try {
-      const { data, error } = await signUp.email({
-        name,
-        email,
-        password,
+      setLoading(true);
+
+      const result = await signUp.email({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        image: formData.photoURL,
       });
 
-      if (error) {
-        setError(error.message);
+      if (result.error) {
+        setError(result.error.message || "Registration failed.");
         return;
       }
 
       router.push("/");
       router.refresh();
-    } catch (err) {
-      setError("Registration failed. Please try again.");
+
+    } catch (error) {
+      setError(error.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -50,88 +78,126 @@ export default function Register() {
     <>
       <Navbar />
 
-      <main className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-4 py-12">
+      <main className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-6 py-12">
+
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
 
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold text-gray-900">
-              Create Account
-            </h1>
+          <h1 className="text-center text-3xl font-bold text-gray-900">
+            Create Account
+          </h1>
 
-            <p className="mt-2 text-gray-500">
-              Join our community and make a difference.
-            </p>
-          </div>
+          <p className="mt-2 text-center text-gray-600">
+            Join our community and make a difference.
+          </p>
 
-          <form onSubmit={handleRegister} className="space-y-5">
+          {error && (
+            <div className="mt-6 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700">
+              {error}
+            </div>
+          )}
 
+          <form onSubmit={handleRegister} className="mt-8 space-y-5">
+
+            {/* Name */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="name"
+                className="mb-2 block font-medium text-gray-700"
+              >
                 Full Name
               </label>
 
               <input
+                id="name"
+                name="name"
                 type="text"
+                value={formData.name}
+                onChange={handleChange}
                 placeholder="Enter your name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
               />
             </div>
 
+            {/* Email */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="email"
+                className="mb-2 block font-medium text-gray-700"
+              >
                 Email Address
               </label>
 
               <input
+                id="email"
+                name="email"
                 type="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
               />
             </div>
 
+            {/* Photo URL */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="photoURL"
+                className="mb-2 block font-medium text-gray-700"
+              >
+                Photo URL
+              </label>
+
+              <input
+                id="photoURL"
+                name="photoURL"
+                type="url"
+                value={formData.photoURL}
+                onChange={handleChange}
+                placeholder="Enter your photo URL"
+                required
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+              />
+            </div>
+
+            {/* Password */}
+            <div>
+              <label
+                htmlFor="password"
+                className="mb-2 block font-medium text-gray-700"
+              >
                 Password
               </label>
 
               <input
+                id="password"
+                name="password"
                 type="password"
-                placeholder="Enter password (minimum 8 characters)"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Enter your password"
                 required
-                minLength={8}
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
               />
             </div>
 
-            {error && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
-                {error}
-              </p>
-            )}
-
+            {/* Register Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Creating Account..." : "Register"}
             </button>
 
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-600">
+          <p className="mt-8 text-center text-gray-600">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-semibold text-green-700 hover:underline"
             >
               Login
             </Link>
