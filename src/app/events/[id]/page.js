@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import JoinEventButton from "@/components/JoinEventButton";
 
 export default async function EventDetails({ params }) {
   const { id } = await params;
@@ -35,7 +36,7 @@ export default async function EventDetails({ params }) {
 
           <Link
             href="/"
-            className="mt-6 inline-block rounded-lg bg-green-700 px-6 py-3 font-semibold text-white hover:bg-green-800"
+            className="mt-6 inline-block rounded-lg bg-green-700 px-6 py-3 font-medium text-white hover:bg-green-800"
           >
             Back to Home
           </Link>
@@ -46,67 +47,69 @@ export default async function EventDetails({ params }) {
 
   return (
     <main className="min-h-screen bg-gray-50">
+
       {/* Event Image */}
       <div className="mx-auto max-w-5xl px-6 pt-10">
         <img
           src={event.thumbnailUrl}
           alt={event.title}
-          className="h-[300px] w-full rounded-2xl object-cover md:h-[450px]"
+          className="h-[350px] w-full rounded-2xl object-cover shadow-md"
         />
       </div>
 
       {/* Event Information */}
-      <section className="mx-auto max-w-5xl px-6 py-12">
-        <div className="rounded-2xl bg-white p-6 shadow-sm md:p-10">
-          <span className="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
+      <section className="mx-auto max-w-5xl px-6 py-10">
+        <div className="rounded-2xl bg-white p-8 shadow-sm">
+
+          <span className="inline-block rounded-full bg-green-100 px-4 py-1 text-sm font-medium text-green-700">
             {event.eventType}
           </span>
 
-          <h1 className="mt-5 text-3xl font-bold text-gray-900 md:text-4xl">
+          <h1 className="mt-5 text-3xl font-bold text-gray-900">
             {event.title}
           </h1>
 
-          <div className="mt-6 grid gap-4 border-y py-6 sm:grid-cols-2">
-            <div>
-              <p className="text-sm text-gray-500">Event Date</p>
-              <p className="mt-1 font-semibold text-gray-800">
-                📅 {event.eventDate}
-              </p>
-            </div>
+          <div className="mt-5 space-y-3 text-gray-600">
 
-            <div>
-              <p className="text-sm text-gray-500">Event Location</p>
-              <p className="mt-1 font-semibold text-gray-800">
-                📍 {event.location}
-              </p>
-            </div>
+            <p>
+              <span className="font-semibold text-gray-900">
+                Event Date:
+              </span>{" "}
+              {event.eventDate}
+            </p>
+
+            <p>
+              <span className="font-semibold text-gray-900">
+                Location:
+              </span>{" "}
+              {event.location}
+            </p>
+
           </div>
 
           <div className="mt-8">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-xl font-semibold text-gray-900">
               About This Event
             </h2>
 
-            <p className="mt-4 whitespace-pre-line leading-8 text-gray-600">
+            <p className="mt-3 leading-7 text-gray-600">
               {event.description}
             </p>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <button
-              disabled
-              className="cursor-not-allowed rounded-lg bg-green-700 px-7 py-3 font-semibold text-white opacity-70"
-            >
-              Join Event
-            </button>
-
-            <Link
-              href="/upcoming-events"
-              className="rounded-lg border border-gray-300 px-7 py-3 font-semibold text-gray-700 transition hover:bg-gray-100"
-            >
-              Back to Events
-            </Link>
+          {/* Join Event Button */}
+          <div className="mt-8">
+            <JoinEventButton eventId={event._id.toString()} />
           </div>
+
+          {/* Back to Events */}
+          <Link
+            href="/upcoming-events"
+            className="mt-6 inline-block font-medium text-green-700 hover:underline"
+          >
+            ← Back to Events
+          </Link>
+
         </div>
       </section>
     </main>
