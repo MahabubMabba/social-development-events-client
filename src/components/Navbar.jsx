@@ -8,6 +8,7 @@ import { useSession, signOut } from "@/lib/auth-client";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   const router = useRouter();
 
@@ -16,9 +17,12 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Upcoming Events", href: "/upcoming-events" },
+  ];
+
+  const profileLinks = [
     { name: "Create Event", href: "/create-event" },
-    { name: "Joined Events", href: "/joined-events" },
     { name: "Manage Events", href: "/manage-events" },
+    { name: "Joined Events", href: "/joined-events" },
   ];
 
   const handleLogout = async () => {
@@ -26,6 +30,8 @@ export default function Navbar() {
       await signOut();
 
       setIsOpen(false);
+      setProfileOpen(false);
+
       router.push("/login");
       router.refresh();
     } catch (error) {
@@ -60,18 +66,57 @@ export default function Navbar() {
           {isPending ? (
             <span className="text-sm text-gray-500">Loading...</span>
           ) : session ? (
-            <>
-              <span className="text-sm font-medium text-gray-700">
-                {session.user.name}
-              </span>
-
+            <div className="relative">
+              {/* Profile Picture */}
               <button
-                onClick={handleLogout}
-                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+                onClick={() => setProfileOpen(!profileOpen)}
+                className="group relative flex items-center"
+                aria-label="Open profile menu"
               >
-                Logout
+                <img
+                  src={session.user.image || "https://ui-avatars.com/api/?name=User&background=15803d&color=fff"}
+                  alt="Profile"
+                  className="h-10 w-10 rounded-full border-2 border-green-700 object-cover"
+                />
+
+                {/* Hover Name */}
+                <span className="absolute right-0 top-12 z-50 hidden whitespace-nowrap rounded-md bg-gray-900 px-3 py-2 text-xs text-white group-hover:block">
+                  {session.user.name}
+                </span>
               </button>
-            </>
+
+              {/* Profile Dropdown */}
+              {profileOpen && (
+                <div className="absolute right-0 top-14 z-50 w-48 rounded-lg border bg-white py-2 shadow-lg">
+                  <div className="border-b px-4 py-2">
+                    <p className="text-sm font-semibold text-gray-800">
+                      {session.user.name}
+                    </p>
+                    <p className="truncate text-xs text-gray-500">
+                      {session.user.email}
+                    </p>
+                  </div>
+
+                  {profileLinks.map((link) => (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setProfileOpen(false)}
+                      className="block px-4 py-2 text-sm text-gray-700 transition hover:bg-green-50 hover:text-green-700"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+
+                  <button
+                    onClick={handleLogout}
+                    className="w-full border-t px-4 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <>
               <Link
@@ -119,9 +164,34 @@ export default function Navbar() {
             <span className="text-sm text-gray-500">Loading...</span>
           ) : session ? (
             <>
-              <span className="text-sm font-medium text-gray-700">
-                {session.user.name}
-              </span>
+              {/* Mobile Profile */}
+              <div className="flex items-center gap-3 border-t pt-4">
+                <img
+                  src={session.user.image || "https://ui-avatars.com/api/?name=User&background=15803d&color=fff"}
+                  alt="Profile"
+                  className="h-10 w-10 rounded-full border-2 border-green-700 object-cover"
+                />
+
+                <div>
+                  <p className="text-sm font-semibold text-gray-800">
+                    {session.user.name}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {session.user.email}
+                  </p>
+                </div>
+              </div>
+
+              {profileLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="text-sm font-medium text-gray-700 hover:text-green-700"
+                >
+                  {link.name}
+                </Link>
+              ))}
 
               <button
                 onClick={handleLogout}
