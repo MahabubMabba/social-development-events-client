@@ -1,13 +1,32 @@
-import { NextResponse } from 'next/server'
 
-// This function can be marked `async` if using `await` inside
+import { NextResponse } from "next/server";
+
 export function proxy(request) {
-  return NextResponse.redirect(new URL('/home', request.url))
-}
+  const token = request.cookies.get("token")?.value;
 
-// Alternatively, you can use a default export:
-// export default function proxy(request) { ... }
+  const protectedRoutes = [
+    "/create-event",
+    "/manage-events",
+    "/joined-events",
+  ];
+
+  const isProtectedRoute = protectedRoutes.some((route) =>
+    request.nextUrl.pathname.startsWith(route)
+  );
+
+  if (isProtectedRoute && !token) {
+    return NextResponse.redirect(
+      new URL("/login", request.url)
+    );
+  }
+
+  return NextResponse.next();
+}
 
 export const config = {
-  matcher: '/about/:path*',
-}
+  matcher: [
+    "/create-event/:path*",
+    "/manage-events/:path*",
+    "/joined-events/:path*",
+  ],
+};
