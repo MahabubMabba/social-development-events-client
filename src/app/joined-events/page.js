@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useSession } from "@/lib/auth-client";
@@ -107,9 +108,12 @@ export default function JoinedEvents() {
                 key={event._id}
                 className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
               >
-                <img
+                <Image
                   src={event.thumbnailUrl}
                   alt={event.title}
+                  width={600}
+                  height={400}
+                  unoptimized
                   className="h-56 w-full object-cover"
                 />
 
@@ -149,7 +153,7 @@ export default function JoinedEvents() {
             </h3>
 
             <p className="mt-2 text-gray-500 dark:text-gray-400">
-              You haven't joined any events yet.
+              You haven&apos;t joined any events yet.
             </p>
 
             <Link

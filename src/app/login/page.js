@@ -200,7 +200,7 @@ export default function Login() {
 
           {/* Register Link */}
           <p className="mt-8 text-center text-gray-600 dark:text-gray-400">
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <Link
               href="/register"
               className="font-semibold text-blue-600 hover:underline dark:text-blue-400"

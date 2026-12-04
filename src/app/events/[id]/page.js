@@ -50,6 +50,7 @@ export default async function EventDetails({ params }) {
 
       {/* Event Image */}
       <div className="mx-auto max-w-5xl px-6 pt-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={event.thumbnailUrl}
           alt={event.title}

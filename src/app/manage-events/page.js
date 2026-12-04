@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 export default function ManageEvents() {
   const router = useRouter();
@@ -15,8 +16,6 @@ export default function ManageEvents() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
-  const [message, setMessage] = useState("");
-  const [isError, setIsError] = useState(false);
 
   // Fetch My Events
   useEffect(() => {
@@ -40,15 +39,13 @@ export default function ManageEvents() {
         const data = await response.json();
 
         if (!response.ok) {
-          setIsError(true);
-          setMessage(data.message || "Failed to fetch events.");
+          toast.error(data.message || "Failed to fetch events.");
           return;
         }
 
         setEvents(data);
       } catch (error) {
-        setIsError(true);
-        setMessage("Something went wrong. Please try again.");
+        toast.error("Something went wrong. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -66,8 +63,6 @@ export default function ManageEvents() {
     if (!confirmDelete) return;
 
     setDeletingId(id);
-    setMessage("");
-    setIsError(false);
 
     try {
       const response = await fetch(
@@ -81,8 +76,7 @@ export default function ManageEvents() {
       const data = await response.json();
 
       if (!response.ok) {
-        setIsError(true);
-        setMessage(data.message || "Failed to delete event.");
+        toast.error(data.message || "Failed to delete event.");
         return;
       }
 
@@ -90,10 +84,10 @@ export default function ManageEvents() {
         previousEvents.filter((event) => event._id !== id)
       );
 
-      setMessage("Event deleted successfully!");
+      toast.success("Event deleted successfully!");
+
     } catch (error) {
-      setIsError(true);
-      setMessage("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setDeletingId(null);
     }
@@ -142,19 +136,6 @@ export default function ManageEvents() {
             + Create Event
           </Link>
         </div>
-
-        {/* Message */}
-        {message && (
-          <p
-            className={`mb-6 rounded-lg p-3 text-sm font-medium ${
-              isError
-                ? "bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-400"
-                : "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-400"
-            }`}
-          >
-            {message}
-          </p>
-        )}
 
         {/* Loading */}
         {loading || isPending ? (
@@ -224,7 +205,7 @@ export default function ManageEvents() {
             </h3>
 
             <p className="mt-2 text-gray-500 dark:text-gray-400">
-              You haven't created any events yet.
+              You haven&apos;t created any events yet.
             </p>
 
             <Link

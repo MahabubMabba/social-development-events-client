@@ -6,6 +6,15 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useSession } from "@/lib/auth-client";
+import { toast } from "react-toastify";
+
+const today = new Date();
+
+const TODAY_DATE = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+)
+  .toISOString()
+  .split("T")[0];
 
 export default function CreateEvent() {
   const router = useRouter();
@@ -21,8 +30,6 @@ export default function CreateEvent() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [isError, setIsError] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -36,15 +43,13 @@ export default function CreateEvent() {
 
     // Title Validation
     if (!formData.title.trim()) {
-      setIsError(true);
-      setMessage("Please enter event title.");
+      toast.error("Please enter event title.");
       return;
     }
 
     // Event Type Validation
     if (!formData.eventType) {
-      setIsError(true);
-      setMessage("Please select event type.");
+      toast.error("Please select event type.");
       return;
     }
 
@@ -52,8 +57,7 @@ export default function CreateEvent() {
     try {
       new URL(formData.thumbnailUrl);
     } catch (error) {
-      setIsError(true);
-      setMessage("Please enter a valid image URL.");
+      toast.error("Please enter a valid image URL.");
       return;
     }
 
@@ -66,33 +70,29 @@ export default function CreateEvent() {
     );
 
     if (!formData.eventDate || selectedDate <= today) {
-      setIsError(true);
-      setMessage("Please select a future event date.");
+      toast.error("Please select a future event date.");
       return;
     }
 
     // Location Validation
     if (!formData.location.trim()) {
-      setIsError(true);
-      setMessage("Please enter event location.");
+      toast.error("Please enter event location.");
       return;
     }
 
     // Description Validation
     if (!formData.description.trim()) {
-      setIsError(true);
-      setMessage("Please enter event description.");
+      toast.error("Please enter event description.");
       return;
     }
 
     if (!session) {
+      toast.error("Please login to create an event.");
       router.push("/login");
       return;
     }
 
     setLoading(true);
-    setMessage("");
-    setIsError(false);
 
     try {
       const response = await fetch(
@@ -110,12 +110,11 @@ export default function CreateEvent() {
       const data = await response.json();
 
       if (!response.ok) {
-        setIsError(true);
-        setMessage(data.message || "Failed to create event.");
+        toast.error(data.message || "Failed to create event.");
         return;
       }
 
-      setMessage("Event created successfully!");
+      toast.success("Event created successfully!");
 
       setTimeout(() => {
         router.push("/upcoming-events");
@@ -123,8 +122,7 @@ export default function CreateEvent() {
       }, 1000);
 
     } catch (error) {
-      setIsError(true);
-      setMessage("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -133,7 +131,9 @@ export default function CreateEvent() {
   if (isPending) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
-        <p className="text-gray-600 dark:text-gray-300">Loading...</p>
+        <p className="text-gray-600 dark:text-gray-300">
+          Loading...
+        </p>
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function CreateEvent() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-10">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
 
             <form onSubmit={handleSubmit} className="space-y-6">
 
@@ -231,9 +231,7 @@ export default function CreateEvent() {
                   name="eventDate"
                   value={formData.eventDate}
                   onChange={handleChange}
-                  min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-                    .toISOString()
-                    .split("T")[0]}
+                  min={TODAY_DATE}
                   required
                   className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
                 />
@@ -272,19 +270,6 @@ export default function CreateEvent() {
                   className="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500"
                 />
               </div>
-
-              {/* Message */}
-              {message && (
-                <p
-                  className={`text-sm font-medium ${
-                    isError
-                      ? "text-red-600 dark:text-red-400"
-                      : "text-green-700 dark:text-green-400"
-                  }`}
-                >
-                  {message}
-                </p>
-              )}
 
               {/* Submit Button */}
               <button
