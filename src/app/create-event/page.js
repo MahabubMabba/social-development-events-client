@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -30,6 +30,14 @@ export default function CreateEvent() {
   });
 
   const [loading, setLoading] = useState(false);
+
+  // Authentication Check
+  useEffect(() => {
+    if (!isPending && !session) {
+      toast.error("Please login first.");
+      router.replace("/login");
+    }
+  }, [session, isPending, router]);
 
   const handleChange = (e) => {
     setFormData({
@@ -86,9 +94,10 @@ export default function CreateEvent() {
       return;
     }
 
+    // Check Login Before Creating Event
     if (!session) {
       toast.error("Please login to create an event.");
-      router.push("/login");
+      router.replace("/login");
       return;
     }
 
@@ -128,7 +137,8 @@ export default function CreateEvent() {
     }
   };
 
-  if (isPending) {
+  // Loading and Authentication Check
+  if (isPending || !session) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
         <p className="text-gray-600 dark:text-gray-300">
