@@ -22,11 +22,30 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    // Email Validation
+    if (!email.trim()) {
+      toast.error("Please enter your email address.");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email.trim())) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    // Password Validation
+    if (!password.trim()) {
+      toast.error("Please enter your password.");
+      return;
+    }
+
     try {
       setLoading(true);
 
       const result = await signIn.email({
-        email,
+        email: email.trim(),
         password,
       });
 

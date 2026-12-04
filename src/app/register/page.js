@@ -32,6 +32,41 @@ export default function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
 
+    // Name Validation
+    if (!formData.name.trim()) {
+      toast.error("Please enter your name.");
+      return;
+    }
+
+    // Email Validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formData.email.trim()) {
+      toast.error("Please enter your email address.");
+      return;
+    }
+
+    if (!emailPattern.test(formData.email.trim())) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    // Photo URL Validation
+    try {
+      const photoUrl = new URL(formData.photoURL);
+
+      if (
+        photoUrl.protocol !== "http:" &&
+        photoUrl.protocol !== "https:"
+      ) {
+        throw new Error("Invalid URL");
+      }
+    } catch (error) {
+      toast.error("Please enter a valid photo URL.");
+      return;
+    }
+
+    // Password Validation
     if (formData.password.length < 6) {
       toast.error("Password must be at least 6 characters.");
       return;
@@ -51,10 +86,10 @@ export default function Register() {
       setLoading(true);
 
       const result = await signUp.email({
-        name: formData.name,
-        email: formData.email,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
         password: formData.password,
-        image: formData.photoURL,
+        image: formData.photoURL.trim(),
       });
 
       if (result.error) {

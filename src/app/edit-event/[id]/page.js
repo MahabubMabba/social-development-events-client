@@ -83,6 +83,61 @@ export default function EditEvent() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Title Validation
+    if (!formData.title.trim()) {
+      setIsError(true);
+      setMessage("Please enter event title.");
+      return;
+    }
+
+    // Event Type Validation
+    if (!formData.eventType) {
+      setIsError(true);
+      setMessage("Please select event type.");
+      return;
+    }
+
+    // Thumbnail URL Validation
+    try {
+      const imageUrl = new URL(formData.thumbnailUrl);
+
+      if (imageUrl.protocol !== "http:" && imageUrl.protocol !== "https:") {
+        throw new Error("Invalid URL");
+      }
+    } catch (error) {
+      setIsError(true);
+      setMessage("Please enter a valid image URL.");
+      return;
+    }
+
+    // Event Date Validation
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const selectedDate = new Date(
+      formData.eventDate + "T00:00:00"
+    );
+
+    if (!formData.eventDate || selectedDate <= today) {
+      setIsError(true);
+      setMessage("Please select a future event date.");
+      return;
+    }
+
+    // Location Validation
+    if (!formData.location.trim()) {
+      setIsError(true);
+      setMessage("Please enter event location.");
+      return;
+    }
+
+    // Description Validation
+    if (!formData.description.trim()) {
+      setIsError(true);
+      setMessage("Please enter event description.");
+      return;
+    }
+
     if (!session) {
       router.push("/login");
       return;
@@ -231,6 +286,9 @@ export default function EditEvent() {
                     name="eventDate"
                     value={formData.eventDate}
                     onChange={handleChange}
+                    min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+                      .toISOString()
+                      .split("T")[0]}
                     required
                     className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-700"
                   />
