@@ -15,6 +15,7 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -26,9 +27,22 @@ export default function Navbar() {
 
   // Logout
   const handleLogout = async () => {
+    if (loggingOut) return;
+
+    setLoggingOut(true);
+
     try {
-      // Clear JWT Cookie
+      // Better Auth Logout
+      await signOut();
+
+      console.log("Better Auth logout successful.");
+
+    } catch (error) {
+      console.error("Better Auth Logout Error:", error);
+
+    } finally {
       try {
+        // Clear JWT Cookie
         const jwtResponse = await fetch(
           `${process.env.NEXT_PUBLIC_API_URL}/api/jwt/logout`,
           {
@@ -38,23 +52,21 @@ export default function Navbar() {
         );
 
         if (!jwtResponse.ok) {
-          console.log("JWT Logout failed:", jwtResponse.status);
+          console.error("JWT Logout failed:", jwtResponse.status);
         }
+
       } catch (error) {
-        console.log("JWT Logout Error:", error);
+        console.error("JWT Logout Error:", error);
+
+      } finally {
+        setProfileOpen(false);
+        setMenuOpen(false);
+
+        router.replace("/login");
+        router.refresh();
+
+        setLoggingOut(false);
       }
-
-      // Better Auth Logout
-      await signOut();
-
-      setProfileOpen(false);
-      setMenuOpen(false);
-
-      router.push("/login");
-      router.refresh();
-
-    } catch (error) {
-      console.log("Logout failed:", error);
     }
   };
 
@@ -163,9 +175,10 @@ export default function Navbar() {
 
                   <button
                     onClick={handleLogout}
-                    className="w-full px-4 py-3 text-left text-sm font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-gray-800"
+                    disabled={loggingOut}
+                    className="w-full px-4 py-3 text-left text-sm font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-gray-800"
                   >
-                    Logout
+                    {loggingOut ? "Logging out..." : "Logout"}
                   </button>
                 </div>
               )}
@@ -253,9 +266,10 @@ export default function Navbar() {
 
                 <button
                   onClick={handleLogout}
-                  className="rounded-lg bg-red-50 px-4 py-2 text-left font-semibold text-red-600"
+                  disabled={loggingOut}
+                  className="rounded-lg bg-red-50 px-4 py-2 text-left font-semibold text-red-600 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Logout
+                  {loggingOut ? "Logging out..." : "Logout"}
                 </button>
               </>
             ) : (
